@@ -64,8 +64,10 @@ main{
   position:relative;z-index:1;
   width:var(--w);margin-inline:auto;
   min-height:100vh;min-height:100dvh;
-  padding:calc(22px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom));
-  display:flex;flex-direction:column;gap:14px;
+  padding:calc(clamp(56px,8vh,78px) + env(safe-area-inset-top)) 16px
+          calc(clamp(6px,1.1vh,12px) + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;justify-content:flex-start;
+  gap:clamp(6px,1vh,10px);
 }
 
 /* ==================== قائمة النقاط الثلاث ==================== */
@@ -111,19 +113,19 @@ main{
 .toast.on{display:block;animation:toastIn .25s var(--ease)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
 
-/* ==================== الهيدر (اللوجو + السلوجن + 24/7) ==================== */
+/* ==================== الهيدر (اللوجو + السلوجن) ==================== */
 .head{
   text-align:center;
   display:flex;flex-direction:column;align-items:center;
-  padding-top:10px;gap:10px;
+  padding-top:0;gap:clamp(3px,.6vh,6px);
 }
 .logo-img{
-  width:min(248px,70vw);height:auto;display:block;
+  width:clamp(145px,22vh,195px);height:auto;display:block;
   filter:drop-shadow(0 4px 12px rgba(58,66,32,.08));
 }
 .slogan-img{
-  width:min(205px,58vw);height:auto;display:block;
-  margin-top:2px;
+  width:clamp(124px,18vh,160px);height:auto;display:block;
+  margin-top:0;
 }
 .sr-only{
   position:absolute;width:1px;height:1px;padding:0;margin:-1px;
@@ -137,14 +139,14 @@ main{
 
 /* ==================== أيقونات السوشيال ==================== */
 .social{
-  display:flex;justify-content:center;align-items:center;gap:14px;
-  margin-top:2px;
+  display:flex;justify-content:center;align-items:center;gap:12px;
+  margin-top:0;
 }
 .social a{
-  width:48px;height:48px;border-radius:14px;
+  width:clamp(36px,4.8vh,42px);height:clamp(36px,4.8vh,42px);border-radius:12px;
   display:grid;place-items:center;overflow:hidden;
   background:var(--card);border:1px solid var(--line);
-  box-shadow:0 8px 20px rgba(58,66,32,.12);
+  box-shadow:0 6px 16px rgba(58,66,32,.11);
   transition:transform .28s var(--ease),box-shadow .28s var(--ease);
 }
 .social a:active{transform:scale(.93)}
@@ -156,10 +158,10 @@ main{
 }
 
 /* ==================== أزرار الروابط ==================== */
-.links{display:flex;flex-direction:column;gap:10px}
+.links{display:flex;flex-direction:column;gap:clamp(5px,.85vh,8px)}
 .lnk{
-  position:relative;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;
-  padding:11px 13px;border-radius:16px;
+  position:relative;display:flex;flex-direction:row-reverse;align-items:center;gap:10px;
+  padding:clamp(6px,.95vh,9px) 11px;border-radius:14px;
   text-decoration:none;color:var(--olive);
   background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border:1px solid var(--line);
@@ -177,21 +179,21 @@ main{
 }
 
 .lnk .ic{
-  flex:0 0 auto;width:42px;height:42px;border-radius:12px;
+  flex:0 0 auto;width:clamp(32px,4.3vh,36px);height:clamp(32px,4.3vh,36px);border-radius:10px;
   display:grid;place-items:center;overflow:hidden;
   transition:transform .3s var(--ease);
 }
 .lnk .ic svg{width:100%;height:100%;display:block}
-.lnk .tx{flex:1;min-width:0;text-align:center;line-height:1.28}
-.lnk .tx b{display:block;font-size:15.5px;font-weight:800}
+.lnk .tx{flex:1;min-width:0;text-align:center;line-height:1.22}
+.lnk .tx b{display:block;font-size:clamp(13px,1.8vh,14.5px);font-weight:800}
 .lnk .tx em{
-  display:block;font-style:normal;font-size:11.5px;
+  display:block;font-style:normal;font-size:clamp(9.8px,1.3vh,11px);
   font-family:'Plus Jakarta Sans','Cairo',sans-serif;
-  font-weight:600;color:var(--olive-muted);margin-top:2px;
+  font-weight:600;color:var(--olive-muted);margin-top:1px;
   direction:ltr;unicode-bidi:plaintext;
 }
-.lnk .sp{flex:0 0 auto;width:42px;display:grid;place-items:center;color:var(--olive-muted);opacity:.65}
-.lnk .sp svg{width:18px;height:18px}
+.lnk .sp{flex:0 0 auto;width:clamp(32px,4.3vh,36px);display:grid;place-items:center;color:var(--olive-muted);opacity:.65}
+.lnk .sp svg{width:16px;height:16px}
 
 /* الزر الرئيسي — المنيو */
 .lnk.main{
@@ -211,29 +213,29 @@ main{
 /* ==================== بطاقات المحتوى (ألبوم الصور + آراء العملاء) ==================== */
 .panel{
   background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  border:1px solid var(--line);border-radius:18px;
-  padding:14px;box-shadow:var(--shadow);
+  border:1px solid var(--line);border-radius:15px;
+  padding:clamp(8px,1.2vh,11px) 12px;box-shadow:var(--shadow);
 }
 .panel-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:11px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-bottom:clamp(6px,.95vh,9px);
 }
-.panel-title{display:flex;align-items:center;gap:8px}
+.panel-title{display:flex;align-items:center;gap:7px}
 .panel-title .badge-ic{
-  width:30px;height:30px;border-radius:9px;
+  width:26px;height:26px;border-radius:8px;
   background:rgba(58,66,32,.1);color:var(--olive);
   display:grid;place-items:center;flex:0 0 auto;
 }
-.panel-title .badge-ic svg{width:16px;height:16px}
-.panel-title h2{font-size:15px;font-weight:800;line-height:1.2}
+.panel-title .badge-ic svg{width:14px;height:14px}
+.panel-title h2{font-size:clamp(13px,1.75vh,14px);font-weight:800;line-height:1.15}
 .panel-title span{
-  display:block;font-size:11px;font-weight:600;color:var(--olive-muted);
+  display:block;font-size:10px;font-weight:600;color:var(--olive-muted);
   font-family:'Plus Jakarta Sans','Cairo',sans-serif;
 }
 .panel-action{
   border:1px solid var(--line);background:rgba(255,255,255,.55);
-  color:var(--olive);border-radius:100px;padding:5px 11px;
-  font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+  color:var(--olive);border-radius:100px;padding:4px 10px;
+  font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;
   text-decoration:none;display:inline-flex;align-items:center;gap:5px;
   transition:background .2s ease,transform .2s ease;white-space:nowrap;
 }
@@ -242,10 +244,10 @@ main{
 
 /* ألبوم صور المكان */
 .gallery-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:7px;
 }
 .g-thumb{
-  position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;
+  position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;
   border:1px solid var(--line);background:#f3dbb4;cursor:pointer;padding:0;
   transition:transform .28s var(--ease),box-shadow .28s var(--ease);
 }
@@ -258,47 +260,47 @@ main{
 .g-more{
   position:absolute;inset:0;background:rgba(44,51,22,.62);
   color:var(--cream);display:grid;place-items:center;
-  font-size:13px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;
 }
 
 /* آراء العملاء */
 .rating-chip{
   display:inline-flex;align-items:center;gap:4px;
   background:rgba(200,138,46,.14);border:1px solid rgba(200,138,46,.3);
-  color:#8f5d14;padding:4px 10px;border-radius:100px;
-  font-size:12px;font-weight:800;text-decoration:none;
+  color:#8f5d14;padding:3px 9px;border-radius:100px;
+  font-size:11px;font-weight:800;text-decoration:none;
   font-family:'Plus Jakarta Sans','Cairo',sans-serif;
 }
-.rating-chip svg{width:13px;height:13px;fill:#c88a2e}
+.rating-chip svg{width:12px;height:12px;fill:#c88a2e}
 
 .review-box{
   position:relative;overflow:hidden;
   background:rgba(255,253,248,.68);
-  border:1px solid rgba(58,66,32,.1);border-radius:14px;
-  padding:13px 14px;
+  border:1px solid rgba(58,66,32,.1);border-radius:12px;
+  padding:clamp(7px,1vh,10px) 11px;
 }
-.review-stars{display:flex;gap:3px;margin-bottom:7px}
-.review-stars svg{width:14px;height:14px;fill:var(--amber)}
+.review-stars{display:flex;gap:2px;margin-bottom:4px}
+.review-stars svg{width:12px;height:12px;fill:var(--amber)}
 .review-text{
-  font-size:13px;line-height:1.68;font-weight:600;color:var(--olive-deep);
-  min-height:44px;
+  font-size:clamp(11.5px,1.5vh,12.5px);line-height:1.48;font-weight:600;color:var(--olive-deep);
+  min-height:34px;
 }
 .review-meta{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-top:10px;padding-top:9px;border-top:1px solid rgba(58,66,32,.09);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:6px;padding-top:6px;border-top:1px solid rgba(58,66,32,.09);
 }
-.review-author b{display:block;font-size:12.5px;font-weight:800;color:var(--olive)}
-.review-author span{display:block;font-size:11px;color:var(--olive-muted);font-weight:600}
-.review-nav{display:flex;align-items:center;gap:6px}
+.review-author b{display:block;font-size:11.5px;font-weight:800;color:var(--olive)}
+.review-author span{display:block;font-size:10px;color:var(--olive-muted);font-weight:600}
+.review-nav{display:flex;align-items:center;gap:5px}
 .rev-btn{
-  width:28px;height:28px;border-radius:9px;border:1px solid var(--line);
+  width:24px;height:24px;border-radius:7px;border:1px solid var(--line);
   background:rgba(255,255,255,.7);color:var(--olive);
   display:grid;place-items:center;cursor:pointer;
   transition:background .2s ease,transform .2s ease;
 }
 .rev-btn:active{transform:scale(.9)}
-.rev-btn svg{width:14px;height:14px}
-.rev-dots{display:flex;justify-content:center;gap:5px;margin-top:9px}
+.rev-btn svg{width:13px;height:13px}
+.rev-dots{display:flex;justify-content:center;gap:5px;margin-top:6px}
 .rev-dot{
   width:6px;height:6px;border-radius:100px;border:0;padding:0;cursor:pointer;
   background:rgba(58,66,32,.22);transition:width .25s var(--ease),background .25s ease;
@@ -359,21 +361,21 @@ main{
 
 /* ==================== الفوتر ==================== */
 footer{
-  text-align:center;font-size:11.5px;font-weight:700;
-  color:var(--olive-muted);padding-top:4px;line-height:1.95;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
+  text-align:center;font-size:11px;font-weight:700;
+  color:var(--olive-muted);padding-top:0;line-height:1.55;
+  display:flex;flex-direction:column;align-items:center;gap:1px;
 }
 footer .hours-foot{
-  display:inline-flex;align-items:center;gap:7px;
-  color:var(--olive);font-size:12px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--olive);font-size:11px;font-weight:700;
 }
 footer .hours-foot .dot{
-  width:7px;height:7px;border-radius:50%;background:var(--live);
+  width:6px;height:6px;border-radius:50%;background:var(--live);
   box-shadow:0 0 0 0 rgba(44,122,75,.45);
   animation:pulse 2.2s infinite;flex:0 0 auto;
 }
 footer .powered{
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:600;
   letter-spacing:.02em;color:var(--olive-muted);
 }
 footer a{
@@ -381,6 +383,19 @@ footer a{
   border-bottom:1px solid rgba(58,66,32,.28);
 }
 @media (hover:hover){footer a:hover{border-bottom-color:var(--olive)}}
+
+/* ==================== الشاشات الصغيرة جداً ==================== */
+@media (max-height:670px){
+  main{gap:5px;padding-top:calc(28px + env(safe-area-inset-top));padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .logo-img{width:132px}
+  .slogan-img{width:112px}
+  .social a{width:34px;height:34px;border-radius:10px}
+  .lnk{padding:5px 10px;border-radius:12px}
+  .lnk .ic,.lnk .sp{width:30px;height:30px}
+  .panel{padding:7px 10px}
+  .g-thumb{aspect-ratio:16/10}
+  .review-text{font-size:11px;line-height:1.4;min-height:30px}
+}
 
 /* ==================== حركة الظهور ==================== */
 .up{opacity:0;transform:translateY(10px);animation:up .5s var(--ease) forwards}
@@ -491,24 +506,10 @@ footer a{
       </span>
     </a>
 
-    <!-- تقييم العملاء على جوجل مابس -->
-    <a class="lnk up" style="animation-delay:.27s" data-link="googleReview" target="_blank" rel="noopener">
-      <span class="ic">
-        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-          <rect width="48" height="48" rx="12" fill="#f7eedc"/>
-          <path d="M24 11l3.6 7.4 8.2 1.2-5.9 5.7 1.4 8.1-7.3-3.8-7.3 3.8 1.4-8.1-5.9-5.7 8.2-1.2z" fill="#c88a2e"/>
-        </svg>
-      </span>
-      <span class="tx"><b>قيّمنا على خرائط جوجل</b><em>Rate Us on Google Maps</em></span>
-      <span class="sp">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      </span>
-    </a>
-
   </nav>
 
   <!-- ==================== ألبوم صور المكان ==================== -->
-  <section class="panel up" id="gallery-panel" style="animation-delay:.32s" aria-label="ألبوم صور المكان">
+  <section class="panel up" id="gallery-panel" style="animation-delay:.22s" aria-label="ألبوم صور المكان">
     <div class="panel-head">
       <div class="panel-title">
         <span class="badge-ic" aria-hidden="true">
@@ -525,7 +526,7 @@ footer a{
   </section>
 
   <!-- ==================== آراء العملاء ==================== -->
-  <section class="panel up" id="reviews-panel" style="animation-delay:.37s" aria-label="آراء العملاء">
+  <section class="panel up" id="reviews-panel" style="animation-delay:.27s" aria-label="آراء العملاء">
     <div class="panel-head">
       <div class="panel-title">
         <span class="badge-ic" aria-hidden="true">
@@ -563,8 +564,24 @@ footer a{
     <div class="rev-dots" id="rev-dots" role="tablist" aria-label="اختر رأي عميل"></div>
   </section>
 
+  <!-- ==================== تقييم العملاء على جوجل مابس (آخر خانة) ==================== -->
+  <nav class="links" aria-label="تقييم على خرائط جوجل">
+    <a class="lnk up" style="animation-delay:.32s" data-link="googleReview" target="_blank" rel="noopener">
+      <span class="ic">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="#f7eedc"/>
+          <path d="M24 11l3.6 7.4 8.2 1.2-5.9 5.7 1.4 8.1-7.3-3.8-7.3 3.8 1.4-8.1-5.9-5.7 8.2-1.2z" fill="#c88a2e"/>
+        </svg>
+      </span>
+      <span class="tx"><b>قيّمنا على خرائط جوجل</b><em>Rate Us on Google Maps</em></span>
+      <span class="sp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </span>
+    </a>
+  </nav>
+
   <!-- ==================== الفوتر ==================== -->
-  <footer class="up" style="animation-delay:.42s">
+  <footer class="up" style="animation-delay:.37s">
     <div class="hours-foot" aria-label="مواعيد العمل مفتوح 24 ساعة طوال أيام الأسبوع">
       <i class="dot" aria-hidden="true"></i>
       <span>مفتوح يومياً 24/7 · طوال أيام الأسبوع</span>

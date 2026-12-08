@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbe5c0">
+<title>ORDO Workspace | Your Space, Your Flow</title>
+<meta name="description" content="ORDO Workspace — مساحة عمل مشتركة مفتوحة 24/7. تصفح المنيو، ألبوم صور المكان، آراء العملاء، الموقع، والتواصل عبر واتساب.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<!-- عند النشر على الدومين الرسمي: استبدل YOUR-DOMAIN.com في السطور التالية -->
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ORDO Workspace — Your Space, Your Flow">
+<meta property="og:description" content="مساحة عمل مشتركة مفتوحة 24/7 · المنيو، ألبوم الصور، آراء العملاء، والموقع.">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/assets/og-image.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#fbe5c0;
+  --cream-soft:#fdf2de;
+  --olive:#3a4220;
+  --olive-deep:#2c3316;
+  --olive-muted:#5c653e;
+  --amber:#c88a2e;
+  --live:#2c7a4b;
+  --card:rgba(255,250,242,.74);
+  --card-hi:rgba(255,252,246,.92);
+  --line:rgba(58,66,32,.15);
+  --line-hi:rgba(58,66,32,.3);
+  --shadow:0 10px 28px rgba(58,66,32,.09);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --w:min(440px,100%);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Cairo','Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  background-color:var(--cream);
+  color:var(--olive);
+  min-height:100vh;
+  min-height:100lvh;
+  overflow-x:clip;
+  overscroll-behavior-y:none;
+}
+
+/* خلفية العلامة المائية الثابتة — تغطي كامل الشاشة بما فيها مناطق المتصفح على iOS */
+.bg-layer{
+  position:fixed;
+  top:0;left:0;right:0;
+  height:100vh;
+  height:100lvh;
+  z-index:0;
+  pointer-events:none;
+  background:#fbe5c0 url('assets/bg.jpg') no-repeat right bottom / cover;
+}
+
+main{
+  position:relative;z-index:1;
+  width:var(--w);margin-inline:auto;
+  min-height:100vh;min-height:100dvh;
+  padding:calc(22px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:14px;
+}
+
+/* ==================== قائمة النقاط الثلاث ==================== */
+.menu{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;z-index:50}
+.dots{
+  width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+  background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);color:var(--olive);
+  box-shadow:0 6px 18px rgba(58,66,32,.1);
+  cursor:pointer;transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.dots svg{width:18px;height:18px}
+.dots:active{transform:scale(.92)}
+@media (hover:hover){.dots:hover{background:var(--card-hi)}}
+
+.sheet{
+  position:absolute;top:48px;inset-inline-end:0;min-width:196px;
+  background:rgba(255,250,242,.98);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line-hi);border-radius:15px;
+  box-shadow:0 18px 40px rgba(58,66,32,.18);overflow:hidden;
+  opacity:0;transform:translateY(-6px) scale(.97);pointer-events:none;
+  transition:opacity .22s var(--ease),transform .22s var(--ease);
+}
+.menu.open .sheet{opacity:1;transform:none;pointer-events:auto}
+.sheet button{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:12px 14px;background:none;border:0;color:var(--olive);
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;text-align:start;
+  transition:background .2s ease;
+}
+.sheet button + button{border-top:1px solid rgba(58,66,32,.09)}
+.sheet button svg{width:16px;height:16px;opacity:.88;flex:0 0 auto}
+@media (hover:hover){.sheet button:hover{background:rgba(58,66,32,.06)}}
+
+.toast{
+  position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;
+  transform:translate(-50%,0);z-index:80;
+  background:var(--olive-deep);color:var(--cream);
+  padding:10px 20px;border-radius:100px;font-size:12.5px;font-weight:700;
+  box-shadow:0 14px 30px rgba(44,51,22,.28);
+  display:none;
+}
+.toast.on{display:block;animation:toastIn .25s var(--ease)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ==================== الهيدر (اللوجو + السلوجن + 24/7) ==================== */
+.head{
+  text-align:center;
+  display:flex;flex-direction:column;align-items:center;
+  padding-top:10px;gap:10px;
+}
+.logo-img{
+  width:min(248px,70vw);height:auto;display:block;
+  filter:drop-shadow(0 4px 12px rgba(58,66,32,.08));
+}
+.slogan-img{
+  width:min(205px,58vw);height:auto;display:block;
+  margin-top:2px;
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(44,122,75,.45)}
+  70%{box-shadow:0 0 0 6px rgba(44,122,75,0)}
+  100%{box-shadow:0 0 0 0 rgba(44,122,75,0)}
+}
+
+/* ==================== أيقونات السوشيال ==================== */
+.social{
+  display:flex;justify-content:center;align-items:center;gap:14px;
+  margin-top:2px;
+}
+.social a{
+  width:48px;height:48px;border-radius:14px;
+  display:grid;place-items:center;overflow:hidden;
+  background:var(--card);border:1px solid var(--line);
+  box-shadow:0 8px 20px rgba(58,66,32,.12);
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease);
+}
+.social a:active{transform:scale(.93)}
+.social a svg{width:100%;height:100%;display:block}
+@media (hover:hover){
+  .social a:hover{
+    transform:translateY(-3px);box-shadow:0 12px 26px rgba(58,66,32,.2);
+  }
+}
+
+/* ==================== أزرار الروابط ==================== */
+.links{display:flex;flex-direction:column;gap:10px}
+.lnk{
+  position:relative;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;
+  padding:11px 13px;border-radius:16px;
+  text-decoration:none;color:var(--olive);
+  background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  cursor:pointer;font-family:inherit;width:100%;text-align:inherit;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease),background .3s var(--ease);
+}
+.lnk:active{transform:scale(.982)}
+@media (hover:hover){
+  .lnk:hover{
+    transform:translateY(-2px);background:var(--card-hi);
+    border-color:var(--line-hi);box-shadow:0 14px 30px rgba(58,66,32,.14);
+  }
+  .lnk:hover .ic{transform:scale(1.05)}
+}
+
+.lnk .ic{
+  flex:0 0 auto;width:42px;height:42px;border-radius:12px;
+  display:grid;place-items:center;overflow:hidden;
+  transition:transform .3s var(--ease);
+}
+.lnk .ic svg{width:100%;height:100%;display:block}
+.lnk .tx{flex:1;min-width:0;text-align:center;line-height:1.28}
+.lnk .tx b{display:block;font-size:15.5px;font-weight:800}
+.lnk .tx em{
+  display:block;font-style:normal;font-size:11.5px;
+  font-family:'Plus Jakarta Sans','Cairo',sans-serif;
+  font-weight:600;color:var(--olive-muted);margin-top:2px;
+  direction:ltr;unicode-bidi:plaintext;
+}
+.lnk .sp{flex:0 0 auto;width:42px;display:grid;place-items:center;color:var(--olive-muted);opacity:.65}
+.lnk .sp svg{width:18px;height:18px}
+
+/* الزر الرئيسي — المنيو */
+.lnk.main{
+  background:linear-gradient(135deg,#444e26,var(--olive-deep));
+  border-color:rgba(44,51,22,.4);color:var(--cream);
+  box-shadow:0 12px 28px rgba(44,51,22,.24);
+}
+.lnk.main .tx em{color:rgba(251,229,192,.78)}
+.lnk.main .sp{color:var(--cream);opacity:.8}
+@media (hover:hover){
+  .lnk.main:hover{
+    background:linear-gradient(135deg,#4f5b2d,#343d1b);
+    box-shadow:0 16px 34px rgba(44,51,22,.3);
+  }
+}
+
+/* ==================== بطاقات المحتوى (ألبوم الصور + آراء العملاء) ==================== */
+.panel{
+  background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--line);border-radius:18px;
+  padding:14px;box-shadow:var(--shadow);
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:11px;
+}
+.panel-title{display:flex;align-items:center;gap:8px}
+.panel-title .badge-ic{
+  width:30px;height:30px;border-radius:9px;
+  background:rgba(58,66,32,.1);color:var(--olive);
+  display:grid;place-items:center;flex:0 0 auto;
+}
+.panel-title .badge-ic svg{width:16px;height:16px}
+.panel-title h2{font-size:15px;font-weight:800;line-height:1.2}
+.panel-title span{
+  display:block;font-size:11px;font-weight:600;color:var(--olive-muted);
+  font-family:'Plus Jakarta Sans','Cairo',sans-serif;
+}
+.panel-action{
+  border:1px solid var(--line);background:rgba(255,255,255,.55);
+  color:var(--olive);border-radius:100px;padding:5px 11px;
+  font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;
+  text-decoration:none;display:inline-flex;align-items:center;gap:5px;
+  transition:background .2s ease,transform .2s ease;white-space:nowrap;
+}
+.panel-action:active{transform:scale(.95)}
+@media (hover:hover){.panel-action:hover{background:#fff}}
+
+/* ألبوم صور المكان */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+}
+.g-thumb{
+  position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;
+  border:1px solid var(--line);background:#f3dbb4;cursor:pointer;padding:0;
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease);
+}
+.g-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s var(--ease)}
+.g-thumb:active{transform:scale(.95)}
+@media (hover:hover){
+  .g-thumb:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(58,66,32,.16)}
+  .g-thumb:hover img{transform:scale(1.06)}
+}
+.g-more{
+  position:absolute;inset:0;background:rgba(44,51,22,.62);
+  color:var(--cream);display:grid;place-items:center;
+  font-size:13px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;
+}
+
+/* آراء العملاء */
+.rating-chip{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(200,138,46,.14);border:1px solid rgba(200,138,46,.3);
+  color:#8f5d14;padding:4px 10px;border-radius:100px;
+  font-size:12px;font-weight:800;text-decoration:none;
+  font-family:'Plus Jakarta Sans','Cairo',sans-serif;
+}
+.rating-chip svg{width:13px;height:13px;fill:#c88a2e}
+
+.review-box{
+  position:relative;overflow:hidden;
+  background:rgba(255,253,248,.68);
+  border:1px solid rgba(58,66,32,.1);border-radius:14px;
+  padding:13px 14px;
+}
+.review-stars{display:flex;gap:3px;margin-bottom:7px}
+.review-stars svg{width:14px;height:14px;fill:var(--amber)}
+.review-text{
+  font-size:13px;line-height:1.68;font-weight:600;color:var(--olive-deep);
+  min-height:44px;
+}
+.review-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:10px;padding-top:9px;border-top:1px solid rgba(58,66,32,.09);
+}
+.review-author b{display:block;font-size:12.5px;font-weight:800;color:var(--olive)}
+.review-author span{display:block;font-size:11px;color:var(--olive-muted);font-weight:600}
+.review-nav{display:flex;align-items:center;gap:6px}
+.rev-btn{
+  width:28px;height:28px;border-radius:9px;border:1px solid var(--line);
+  background:rgba(255,255,255,.7);color:var(--olive);
+  display:grid;place-items:center;cursor:pointer;
+  transition:background .2s ease,transform .2s ease;
+}
+.rev-btn:active{transform:scale(.9)}
+.rev-btn svg{width:14px;height:14px}
+.rev-dots{display:flex;justify-content:center;gap:5px;margin-top:9px}
+.rev-dot{
+  width:6px;height:6px;border-radius:100px;border:0;padding:0;cursor:pointer;
+  background:rgba(58,66,32,.22);transition:width .25s var(--ease),background .25s ease;
+}
+.rev-dot.on{width:18px;background:var(--olive)}
+
+/* ==================== نافذة معرض الصور (Lightbox) ==================== */
+.modal{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(30,35,16,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:none;flex-direction:column;justify-content:center;align-items:center;
+  padding:20px 16px;
+}
+.modal.open{display:flex;animation:modalIn .22s var(--ease)}
+@keyframes modalIn{from{opacity:0}to{opacity:1}}
+.modal-bar{
+  width:min(520px,100%);display:flex;align-items:center;justify-content:space-between;
+  color:var(--cream);margin-bottom:12px;
+}
+.modal-count{font-size:13px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif}
+.modal-close{
+  width:38px;height:38px;border-radius:12px;border:1px solid rgba(251,229,192,.25);
+  background:rgba(251,229,192,.12);color:var(--cream);
+  display:grid;place-items:center;cursor:pointer;
+}
+.modal-close svg{width:18px;height:18px}
+.modal-stage{
+  position:relative;width:min(520px,100%);aspect-ratio:4/3;
+  border-radius:18px;overflow:hidden;background:#262c14;
+  border:1px solid rgba(251,229,192,.18);
+  box-shadow:0 24px 50px rgba(0,0,0,.45);
+}
+.modal-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.stage-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(251,229,192,.28);
+  background:rgba(30,35,16,.65);color:var(--cream);
+  display:grid;place-items:center;cursor:pointer;
+}
+.stage-nav.prev{inset-inline-start:10px}
+.stage-nav.next{inset-inline-end:10px}
+.stage-nav svg{width:18px;height:18px}
+.modal-caption{
+  width:min(520px,100%);margin-top:12px;text-align:center;color:var(--cream);
+}
+.modal-caption b{display:block;font-size:15px;font-weight:800}
+.modal-caption span{display:block;font-size:12.5px;opacity:.8;margin-top:2px}
+.modal-thumbs{
+  width:min(520px,100%);display:flex;justify-content:center;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:4px;
+}
+.modal-thumbs button{
+  width:54px;height:54px;border-radius:10px;overflow:hidden;padding:0;flex:0 0 auto;
+  border:2px solid transparent;opacity:.55;cursor:pointer;background:none;
+  transition:opacity .2s ease,border-color .2s ease,transform .2s ease;
+}
+.modal-thumbs button.on{opacity:1;border-color:var(--cream);transform:scale(1.05)}
+.modal-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ==================== الفوتر ==================== */
+footer{
+  text-align:center;font-size:11.5px;font-weight:700;
+  color:var(--olive-muted);padding-top:4px;line-height:1.95;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+footer .hours-foot{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--olive);font-size:12px;font-weight:700;
+}
+footer .hours-foot .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--live);
+  box-shadow:0 0 0 0 rgba(44,122,75,.45);
+  animation:pulse 2.2s infinite;flex:0 0 auto;
+}
+footer .powered{
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:600;
+  letter-spacing:.02em;color:var(--olive-muted);
+}
+footer a{
+  color:var(--olive);text-decoration:none;font-weight:800;
+  border-bottom:1px solid rgba(58,66,32,.28);
+}
+@media (hover:hover){footer a:hover{border-bottom-color:var(--olive)}}
+
+/* ==================== حركة الظهور ==================== */
+.up{opacity:0;transform:translateY(10px);animation:up .5s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .up{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-layer" aria-hidden="true"></div>
+
+<!-- ==================== قائمة النقاط الثلاث ==================== -->
+<div class="menu" id="menu">
+  <button class="dots" id="dots" aria-label="خيارات الصفحة" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+  </button>
+  <div class="sheet" id="sheet" role="menu">
+    <button id="share" role="menuitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>
+      مشاركة الصفحة
+    </button>
+    <button id="copy" role="menuitem">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-7A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></svg>
+      نسخ الرابط
+    </button>
+    <button id="wa-share" role="menuitem">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.93L2.1 22l5.36-1.4a9.8 9.8 0 0 0 4.58 1.16c5.43 0 9.84-4.4 9.84-9.84C21.89 6.4 17.48 2 12.04 2"/></svg>
+      إرسال عبر واتساب
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast">تم نسخ الرابط ✓</div>
+
+<main>
+
+  <!-- ==================== الهيدر (اللوجو + السلوجن) ==================== -->
+  <header class="head up" style="animation-delay:.02s">
+    <h1 class="sr-only">ORDO Workspace — Your Space, Your Flow</h1>
+    <img class="logo-img" src="assets/logo.png" alt="ORDO Workspace Logo" width="248" height="88">
+    <img class="slogan-img" src="assets/slogan.png" alt="Your Space, Your Flow." width="205" height="65">
+  </header>
+
+  <!-- ==================== السوشيال (إنستاجرام + فيسبوك + واتساب — أيقونات فقط) ==================== -->
+  <nav class="social up" style="animation-delay:.07s" aria-label="حسابات التواصل الاجتماعي">
+    <a data-link="instagram" target="_blank" rel="noopener" aria-label="إنستاجرام" title="Instagram">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="ig" cx=".25" cy="1" r="1.2">
+          <stop offset="0" stop-color="#fdd85d"/><stop offset=".28" stop-color="#f7a24b"/>
+          <stop offset=".45" stop-color="#e8532f"/><stop offset=".62" stop-color="#d62976"/>
+          <stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/>
+        </radialGradient></defs>
+        <rect width="48" height="48" rx="14" fill="url(#ig)"/>
+        <rect x="12.4" y="12.4" width="23.2" height="23.2" rx="7" fill="none" stroke="#fff" stroke-width="2.8"/>
+        <circle cx="24" cy="24" r="5.6" fill="none" stroke="#fff" stroke-width="2.8"/>
+        <circle cx="31.4" cy="16.6" r="1.8" fill="#fff"/>
+      </svg>
+    </a>
+
+    <a data-link="facebook" target="_blank" rel="noopener" aria-label="فيسبوك" title="Facebook">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <rect width="48" height="48" rx="14" fill="#1877F2"/>
+        <path transform="translate(15.85,10) scale(0.0551)" fill="#fff" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/>
+      </svg>
+    </a>
+
+    <a id="wa-link" data-link="whatsapp" target="_blank" rel="noopener" aria-label="واتساب" title="WhatsApp">
+      <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <rect width="48" height="48" rx="14" fill="#25d366"/>
+        <path d="M24.1 10.6c-7.4 0-13.4 6-13.4 13.4 0 2.37.62 4.68 1.8 6.72L10.6 37.4l6.9-1.8a13.35 13.35 0 0 0 6.6 1.7h.01c7.4 0 13.4-6 13.4-13.4s-6-13.3-13.41-13.3m7.83 19.16c-.33.93-1.9 1.77-2.65 1.82-.68.05-1.33.3-4.5-.94-3.78-1.5-6.2-5.37-6.39-5.62-.19-.26-1.52-2.04-1.52-3.89s.97-2.75 1.31-3.13c.34-.37.75-.46 1-.46l.71.01c.23.01.54-.09.84.65.33.75 1.09 2.59 1.19 2.78.09.19.16.41.03.65-.12.25-.19.4-.38.63l-.57.65c-.19.19-.38.4-.16.78.22.37.98 1.61 2.1 2.61 1.44 1.28 2.65 1.68 3.02 1.87.38.19.6.16.82-.1.23-.26.95-1.1 1.2-1.48.25-.37.5-.31.85-.19.34.13 2.18 1.03 2.55 1.21.38.19.63.28.72.43.09.16.09.89-.24 1.81" fill="#fff"/>
+      </svg>
+    </a>
+  </nav>
+
+  <!-- ==================== الروابط الأساسية ==================== -->
+  <nav class="links" aria-label="روابط ORDO السريعة">
+
+    <!-- المنيو -->
+    <a class="lnk main up" style="animation-delay:.12s" data-link="menu" target="_blank" rel="noopener">
+      <span class="ic">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="rgba(251,229,192,.18)"/>
+          <path d="M16 14h16a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2Zm3 6h10m-10 5h10m-10 5h6" fill="none" stroke="#fbe5c0" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="tx"><b>تصفّح المنيو</b><em>View Our Menu · Café &amp; Drinks</em></span>
+      <span class="sp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </span>
+    </a>
+
+    <!-- اللوكيشن -->
+    <a class="lnk up" style="animation-delay:.17s" data-link="maps" target="_blank" rel="noopener">
+      <span class="ic">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="#fff"/>
+          <path d="M24 9c-5.5 0-10 4.4-10 9.9C14 26.2 24 39 24 39s10-12.8 10-20.1C34 13.4 29.5 9 24 9" fill="#ea4335"/>
+          <circle cx="24" cy="18.8" r="3.9" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="tx"><b>موقعنا على الخريطة</b><em>Location · Google Maps</em></span>
+      <span class="sp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </span>
+    </a>
+
+    <!-- تقييم العملاء على جوجل مابس -->
+    <a class="lnk up" style="animation-delay:.27s" data-link="googleReview" target="_blank" rel="noopener">
+      <span class="ic">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="#f7eedc"/>
+          <path d="M24 11l3.6 7.4 8.2 1.2-5.9 5.7 1.4 8.1-7.3-3.8-7.3 3.8 1.4-8.1-5.9-5.7 8.2-1.2z" fill="#c88a2e"/>
+        </svg>
+      </span>
+      <span class="tx"><b>قيّمنا على خرائط جوجل</b><em>Rate Us on Google Maps</em></span>
+      <span class="sp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </span>
+    </a>
+
+  </nav>
+
+  <!-- ==================== ألبوم صور المكان ==================== -->
+  <section class="panel up" id="gallery-panel" style="animation-delay:.32s" aria-label="ألبوم صور المكان">
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="badge-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="M21 16l-5-5L6 19"/></svg>
+        </span>
+        <div>
+          <h2>ألبوم صور المكان</h2>
+          <span>Space Photo Album</span>
+        </div>
+      </div>
+      <button class="panel-action" id="open-gallery" type="button">عرض الألبوم</button>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <!-- ==================== آراء العملاء ==================== -->
+  <section class="panel up" id="reviews-panel" style="animation-delay:.37s" aria-label="آراء العملاء">
+    <div class="panel-head">
+      <div class="panel-title">
+        <span class="badge-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>
+        </span>
+        <div>
+          <h2>آراء العملاء</h2>
+          <span>Client Reviews</span>
+        </div>
+      </div>
+      <a class="rating-chip" data-link="googleReview" target="_blank" rel="noopener" aria-label="تقييمات جوجل مابس">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg>
+        <span id="rating-score">4.9</span>
+      </a>
+    </div>
+
+    <div class="review-box" id="review-box">
+      <div class="review-stars" id="review-stars" aria-label="5 نجوم"></div>
+      <p class="review-text" id="review-text"></p>
+      <div class="review-meta">
+        <div class="review-author">
+          <b id="review-name"></b>
+          <span id="review-role"></span>
+        </div>
+        <div class="review-nav">
+          <button class="rev-btn" id="rev-prev" type="button" aria-label="الرأي السابق">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+          <button class="rev-btn" id="rev-next" type="button" aria-label="الرأي التالي">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="rev-dots" id="rev-dots" role="tablist" aria-label="اختر رأي عميل"></div>
+  </section>
+
+  <!-- ==================== الفوتر ==================== -->
+  <footer class="up" style="animation-delay:.42s">
+    <div class="hours-foot" aria-label="مواعيد العمل مفتوح 24 ساعة طوال أيام الأسبوع">
+      <i class="dot" aria-hidden="true"></i>
+      <span>مفتوح يومياً 24/7 · طوال أيام الأسبوع</span>
+    </div>
+    <div class="powered">Powered by <a data-link="agency" target="_blank" rel="noopener">Digitiva</a> · © <span id="yr"></span></div>
+  </footer>
+
+</main>
+
+<!-- ==================== نافذة عرض ألبوم الصور ==================== -->
+<div class="modal" id="gallery-modal" role="dialog" aria-modal="true" aria-label="ألبوم صور ORDO Workspace">
+  <div class="modal-bar">
+    <span class="modal-count" id="modal-count">1 / 4</span>
+    <button class="modal-close" id="modal-close" type="button" aria-label="إغلاق الألبوم">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="modal-stage" id="modal-stage">
+    <img id="modal-img" src="" alt="">
+    <button class="stage-nav prev" id="modal-prev" type="button" aria-label="الصورة السابقة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <button class="stage-nav next" id="modal-next" type="button" aria-label="الصورة التالية">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+  </div>
+  <div class="modal-caption">
+    <b id="modal-title"></b>
+    <span id="modal-sub"></span>
+  </div>
+  <div class="modal-thumbs" id="modal-thumbs"></div>
+</div>
+
+<script>
+/* ============================================================
+   ⚙️  إعدادات صفحة ORDO Workspace — عدّل من هنا فقط.
+       أي رابط يُترك فارغاً "" يختفي زره تلقائياً.
+   ============================================================ */
+const CONFIG = {
+  // رقم الواتساب بصيغة دولية بدون + أو مسافات للرابط، والصيغة المقروءة للعرض
+  whatsappNumber:  "201000000000",
+  whatsappDisplay: "0100 000 0000",
+  waText:          "أهلاً ORDO Workspace 👋 حابب أستفسر عن المساحة والحجز.",
+
+  // الروابط الأساسية
+  menu:         "menu.pdf",
+  maps:         "https://maps.google.com/?q=ORDO+Workspace",
+  googleReview: "https://g.page/r/YOUR-GOOGLE-REVIEW-ID/review",
+
+  // السوشيال ميديا
+  instagram: "https://www.instagram.com/ordoworkspace",
+  facebook:  "https://www.facebook.com/ordoworkspace",
+
+  // الوكالة المطورة
+  agency: "https://www.digitivaa.com/",
+
+  // التقييم العام الظاهر في بطاقة آراء العملاء
+  ratingScore: "4.9",
+
+  // ألبوم صور المكان (استبدل الصور في assets/gallery/ بصور المكان الحقيقية)
+  gallery: [
+    {
+      src: "assets/gallery/space-1.svg",
+      title: "صالة العمل المشترك",
+      caption: "Co-working Lounge · مساحات مريحة وإضاءة هادئة"
+    },
+    {
+      src: "assets/gallery/space-2.svg",
+      title: "منطقة التركيز الهادئة",
+      caption: "Quiet Focus Zone · مثالية للدراسة والعمل العميق"
+    },
+    {
+      src: "assets/gallery/space-3.svg",
+      title: "غرف الاجتماعات",
+      caption: "Meeting Rooms · مجهزة للشركات والفرق"
+    },
+    {
+      src: "assets/gallery/space-4.svg",
+      title: "ركن القهوة والمشروبات",
+      caption: "Coffee & Lounge Bar · مشروبات طازجة على مدار الساعة"
+    }
+  ],
+
+  // آراء العملاء (عدّل الأسماء والنصوص بآراء عملائكم الحقيقية من Google Maps)
+  reviews: [
+    {
+      stars: 5,
+      text: "مكان رايق جداً والنت سريع طول الوقت، والأحلى إنه مفتوح 24 ساعة فبيناسب شغلي ومواعيدي المتأخرة.",
+      name: "أحمد محمود",
+      role: "مصمم جرافيك · Google Maps"
+    },
+    {
+      stars: 5,
+      text: "هدوء ونظافة ممتازة، والقهوة والمنيو أسعارهم مناسبة جداً. أنسب مكان للمذاكرة والاجتماعات.",
+      name: "سارة خالد",
+      role: "طالبة ماجستير · Google Maps"
+    },
+    {
+      stars: 5,
+      text: "فريق العمل متعاون والغرف مجهزة بكل اللي بنحتاجه لشغلنا. تجربة مريحة فعلاً من أول زيارة.",
+      name: "كريم طارق",
+      role: "مهندس برمجيات · Google Maps"
+    }
+  ]
+};
+
+/* ---------- ربط الروابط تلقائياً ---------- */
+const LINKS = {
+  menu:         CONFIG.menu,
+  whatsapp:     CONFIG.whatsappNumber
+    ? `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.waText)}`
+    : "",
+  maps:         CONFIG.maps,
+  googleReview: CONFIG.googleReview,
+  instagram:    CONFIG.instagram,
+  facebook:     CONFIG.facebook,
+  agency:       CONFIG.agency
+};
+
+const waLink = document.getElementById("wa-link");
+if (waLink && CONFIG.whatsappDisplay) {
+  waLink.setAttribute("title", `WhatsApp · ${CONFIG.whatsappDisplay}`);
+  waLink.setAttribute("aria-label", `واتساب ${CONFIG.whatsappDisplay}`);
+}
+
+const scoreEl = document.getElementById("rating-score");
+if (scoreEl && CONFIG.ratingScore) scoreEl.textContent = CONFIG.ratingScore;
+
+document.querySelectorAll("[data-link]").forEach(el => {
+  const url = LINKS[el.dataset.link];
+  if (url) el.setAttribute("href", url);
+  else if (el.closest(".links, .social")) el.remove();
+  else el.style.display = "none";
+});
+
+/* ---------- قائمة النقاط الثلاث + المشاركة ---------- */
+const menu    = document.getElementById("menu");
+const dots    = document.getElementById("dots");
+const toast   = document.getElementById("toast");
+const pageUrl = location.href.split("#")[0];
+const shareText = "ORDO Workspace — Your Space, Your Flow (مفتوح 24/7)";
+
+const closeMenu = () => { menu.classList.remove("open"); dots.setAttribute("aria-expanded","false"); };
+const showToast = msg => {
+  toast.textContent = msg;
+  toast.classList.add("on");
+  clearTimeout(showToast.t);
+  showToast.t = setTimeout(() => toast.classList.remove("on"), 2100);
+};
+
+dots.addEventListener("click", e => {
+  e.stopPropagation();
+  const open = !menu.classList.contains("open");
+  menu.classList.toggle("open", open);
+  dots.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("click", e => { if (!menu.contains(e.target)) closeMenu(); });
+
+const shareBtn = document.getElementById("share");
+if (navigator.share) {
+  shareBtn.addEventListener("click", async () => {
+    closeMenu();
+    try { await navigator.share({ title: "ORDO Workspace", text: shareText, url: pageUrl }); } catch {}
+  });
+} else {
+  shareBtn.remove();
+}
+
+document.getElementById("copy").addEventListener("click", async () => {
+  closeMenu();
+  try {
+    await navigator.clipboard.writeText(pageUrl);
+    showToast("تم نسخ الرابط ✓");
+  } catch {
+    showToast("انسخ الرابط من شريط العنوان");
+  }
+});
+
+document.getElementById("wa-share").addEventListener("click", () => {
+  closeMenu();
+  window.open(`https://wa.me/?text=${encodeURIComponent(shareText + "\n" + pageUrl)}`, "_blank", "noopener");
+});
+
+/* ---------- ألبوم صور المكان + Lightbox ---------- */
+const galleryPanel  = document.getElementById("gallery-panel");
+const galleryGrid   = document.getElementById("gallery-grid");
+const galleryModal  = document.getElementById("gallery-modal");
+const modalImg      = document.getElementById("modal-img");
+const modalTitle    = document.getElementById("modal-title");
+const modalSub      = document.getElementById("modal-sub");
+const modalCount    = document.getElementById("modal-count");
+const modalThumbs   = document.getElementById("modal-thumbs");
+const photos        = Array.isArray(CONFIG.gallery) ? CONFIG.gallery : [];
+let currentPhoto    = 0;
+
+function renderPhoto(idx) {
+  if (!photos.length) return;
+  currentPhoto = (idx + photos.length) % photos.length;
+  const item = photos[currentPhoto];
+  modalImg.src = item.src;
+  modalImg.alt = item.title || "ORDO Workspace";
+  modalTitle.textContent = item.title || "";
+  modalSub.textContent   = item.caption || "";
+  modalCount.textContent = `${currentPhoto + 1} / ${photos.length}`;
+  modalThumbs.querySelectorAll("button").forEach((b, i) => {
+    b.classList.toggle("on", i === currentPhoto);
+  });
+}
+
+function openGallery(idx = 0) {
+  if (!photos.length) return;
+  renderPhoto(idx);
+  galleryModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeGallery() {
+  galleryModal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+if (photos.length) {
+  const previewCount = Math.min(4, photos.length);
+  for (let i = 0; i < previewCount; i++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "g-thumb";
+    btn.setAttribute("aria-label", photos[i].title || `صورة ${i + 1}`);
+    const img = document.createElement("img");
+    img.src = photos[i].src;
+    img.alt = photos[i].title || "";
+    img.loading = "lazy";
+    btn.appendChild(img);
+    if (i === 3 && photos.length > 4) {
+      const overlay = document.createElement("span");
+      overlay.className = "g-more";
+      overlay.textContent = `+${photos.length - 3}`;
+      btn.appendChild(overlay);
+    }
+    btn.addEventListener("click", () => openGallery(i));
+    galleryGrid.appendChild(btn);
+  }
+
+  photos.forEach((p, i) => {
+    const tBtn = document.createElement("button");
+    tBtn.type = "button";
+    tBtn.setAttribute("aria-label", p.title || `صورة ${i + 1}`);
+    const tImg = document.createElement("img");
+    tImg.src = p.src;
+    tImg.alt = p.title || "";
+    tBtn.appendChild(tImg);
+    tBtn.addEventListener("click", () => renderPhoto(i));
+    modalThumbs.appendChild(tBtn);
+  });
+
+  document.getElementById("open-gallery").addEventListener("click", () => openGallery(0));
+  document.getElementById("modal-close").addEventListener("click", closeGallery);
+  document.getElementById("modal-prev").addEventListener("click", () => renderPhoto(currentPhoto - 1));
+  document.getElementById("modal-next").addEventListener("click", () => renderPhoto(currentPhoto + 1));
+  galleryModal.addEventListener("click", e => {
+    if (e.target === galleryModal) closeGallery();
+  });
+
+  // دعم السحب باللمس في الألبوم
+  let touchX = 0;
+  const stage = document.getElementById("modal-stage");
+  stage.addEventListener("touchstart", e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) renderPhoto(currentPhoto + (dx > 0 ? -1 : 1));
+  }, { passive: true });
+} else {
+  galleryPanel.remove();
+}
+
+/* ---------- آراء العملاء (كاروسيل تفاعلي) ---------- */
+const reviewsPanel = document.getElementById("reviews-panel");
+const reviews      = Array.isArray(CONFIG.reviews) ? CONFIG.reviews : [];
+const starSvg      = '<svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg>';
+let currentReview  = 0;
+
+function renderReview(idx) {
+  if (!reviews.length) return;
+  currentReview = (idx + reviews.length) % reviews.length;
+  const r = reviews[currentReview];
+  const stars = Math.max(1, Math.min(5, r.stars || 5));
+  document.getElementById("review-stars").innerHTML = starSvg.repeat(stars);
+  document.getElementById("review-text").textContent = `"${r.text}"`;
+  document.getElementById("review-name").textContent = r.name;
+  document.getElementById("review-role").textContent = r.role;
+  document.querySelectorAll(".rev-dot").forEach((d, i) => {
+    d.classList.toggle("on", i === currentReview);
+  });
+}
+
+if (reviews.length) {
+  const dotsWrap = document.getElementById("rev-dots");
+  reviews.forEach((_, i) => {
+    const d = document.createElement("button");
+    d.type = "button";
+    d.className = "rev-dot";
+    d.setAttribute("aria-label", `رأي ${i + 1}`);
+    d.addEventListener("click", () => renderReview(i));
+    dotsWrap.appendChild(d);
+  });
+  document.getElementById("rev-prev").addEventListener("click", () => renderReview(currentReview - 1));
+  document.getElementById("rev-next").addEventListener("click", () => renderReview(currentReview + 1));
+
+  let revTouchX = 0;
+  const revBox = document.getElementById("review-box");
+  revBox.addEventListener("touchstart", e => { revTouchX = e.changedTouches[0].clientX; }, { passive: true });
+  revBox.addEventListener("touchend", e => {
+    const dx = e.changedTouches[0].clientX - revTouchX;
+    if (Math.abs(dx) > 40) renderReview(currentReview + (dx > 0 ? -1 : 1));
+  }, { passive: true });
+
+  renderReview(0);
+} else {
+  reviewsPanel.remove();
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    closeMenu();
+    closeGallery();
+  }
+  if (galleryModal.classList.contains("open")) {
+    if (e.key === "ArrowLeft") renderPhoto(currentPhoto + 1);
+    if (e.key === "ArrowRight") renderPhoto(currentPhoto - 1);
+  }
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

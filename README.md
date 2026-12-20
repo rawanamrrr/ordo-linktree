@@ -12,7 +12,7 @@ ordo-linktree/
 │   ├── slogan.png         ← السلوجن (Your Space, Your Flow.)
 │   ├── favicon.png        ← أيقونة المتصفح
 │   ├── og-image.jpg       ← صورة المعاينة عند مشاركة الرابط
-│   └── gallery/           ← صور ألبوم المكان (space-1..4)
+│   └── gallery/           ← صور ألبوم المكان (ونسخ مصغّرة في thumbs/)
 └── README.md
 ```
 
@@ -29,10 +29,11 @@ python -m http.server 8080
 كل البيانات في كائن `CONFIG` أسفل ملف `index.html`:
 - `whatsappNumber` و `whatsappDisplay`: رقم الواتساب للرابط والعرض.
 - `menu`: مسار ملف المنيو (`menu.pdf`).
+- `menuSoon`: صورة "المنيو قريباً". طالما موجودة يفتحها زر المنيو بدلاً من `menu.pdf`؛ اتركها `""` عندما يجهز المنيو.
 - `maps` و `googleReview`: رابط الموقع ورابط التقييم على خرائط جوجل.
 - `instagram` و `facebook`: روابط السوشيال ميديا.
-- `gallery`: قائمة صور ألبوم المكان (يمكنك استبدال الصور داخل `assets/gallery/` أو إضافة صور جديدة).
-- `reviews`: آراء العملاء المعروضة في الكاروسيل مع التقييم العام `ratingScore`.
+- `gallery`: قائمة صور ألبوم المكان (ضع الصورة في `assets/gallery/` ونسخة مصغّرة بنفس الاسم في `assets/gallery/thumbs/`).
+- `reviews`: آراء العملاء المعروضة في الكاروسيل مع التقييم العام `ratingScore` وعدد التقييمات `ratingCount`. منقولة يدوياً من Google Maps، فحدّثها عند وصول تقييمات جديدة.
 
 أي رابط يُترك فارغاً `""` يختفي زره من الصفحة تلقائياً.
 

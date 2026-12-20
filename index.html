@@ -251,16 +251,13 @@ main{
   border:1px solid var(--line);background:#f3dbb4;cursor:pointer;padding:0;
   transition:transform .28s var(--ease),box-shadow .28s var(--ease);
 }
-.g-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s var(--ease)}
+.g-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s var(--ease)}
+.g-thumb img.g-in{animation:gIn .7s ease}
+@keyframes gIn{from{opacity:0}to{opacity:1}}
 .g-thumb:active{transform:scale(.95)}
 @media (hover:hover){
   .g-thumb:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(58,66,32,.16)}
   .g-thumb:hover img{transform:scale(1.06)}
-}
-.g-more{
-  position:absolute;inset:0;background:rgba(44,51,22,.62);
-  color:var(--cream);display:grid;place-items:center;
-  font-size:12px;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;
 }
 
 /* آراء العملاء */
@@ -317,10 +314,9 @@ main{
 .modal.open{display:flex;animation:modalIn .22s var(--ease)}
 @keyframes modalIn{from{opacity:0}to{opacity:1}}
 .modal-bar{
-  width:min(520px,100%);display:flex;align-items:center;justify-content:space-between;
+  width:min(520px,100%);display:flex;align-items:center;justify-content:flex-end;
   color:var(--cream);margin-bottom:12px;
 }
-.modal-count{font-size:13px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif}
 .modal-close{
   width:38px;height:38px;border-radius:12px;border:1px solid rgba(251,229,192,.25);
   background:rgba(251,229,192,.12);color:var(--cream);
@@ -328,12 +324,12 @@ main{
 }
 .modal-close svg{width:18px;height:18px}
 .modal-stage{
-  position:relative;width:min(520px,100%);aspect-ratio:4/3;
+  position:relative;width:min(520px,100%);height:min(62vh,680px);
   border-radius:18px;overflow:hidden;background:#262c14;
   border:1px solid rgba(251,229,192,.18);
   box-shadow:0 24px 50px rgba(0,0,0,.45);
 }
-.modal-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-stage img{width:100%;height:100%;object-fit:contain;display:block}
 .stage-nav{
   position:absolute;top:50%;transform:translateY(-50%);
   width:38px;height:38px;border-radius:50%;border:1px solid rgba(251,229,192,.28);
@@ -343,13 +339,8 @@ main{
 .stage-nav.prev{inset-inline-start:10px}
 .stage-nav.next{inset-inline-end:10px}
 .stage-nav svg{width:18px;height:18px}
-.modal-caption{
-  width:min(520px,100%);margin-top:12px;text-align:center;color:var(--cream);
-}
-.modal-caption b{display:block;font-size:15px;font-weight:800}
-.modal-caption span{display:block;font-size:12.5px;opacity:.8;margin-top:2px}
 .modal-thumbs{
-  width:min(520px,100%);display:flex;justify-content:center;gap:8px;margin-top:14px;overflow-x:auto;padding-bottom:4px;
+  width:min(520px,100%);display:flex;gap:8px;margin-top:14px;overflow-x:auto;padding:3px 3px 6px;scrollbar-width:none;
 }
 .modal-thumbs button{
   width:54px;height:54px;border-radius:10px;overflow:hidden;padding:0;flex:0 0 auto;
@@ -358,6 +349,12 @@ main{
 }
 .modal-thumbs button.on{opacity:1;border-color:var(--cream);transform:scale(1.05)}
 .modal-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+
+.hourglass{width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline-start:3px}
+.soon-img{
+  display:block;width:auto;height:auto;max-width:min(520px,100%);max-height:78vh;
+  border-radius:18px;box-shadow:0 24px 50px rgba(0,0,0,.45);
+}
 
 /* ==================== الفوتر ==================== */
 footer{
@@ -478,14 +475,14 @@ footer a{
   <nav class="links" aria-label="روابط ORDO السريعة">
 
     <!-- المنيو -->
-    <a class="lnk main up" style="animation-delay:.12s" data-link="menu" target="_blank" rel="noopener">
+    <a class="lnk main up" id="menu-link" style="animation-delay:.12s" data-link="menu" target="_blank" rel="noopener">
       <span class="ic">
         <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
           <rect width="48" height="48" rx="12" fill="rgba(251,229,192,.18)"/>
           <path d="M16 14h16a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2Zm3 6h10m-10 5h10m-10 5h6" fill="none" stroke="#fbe5c0" stroke-width="2.4" stroke-linecap="round"/>
         </svg>
       </span>
-      <span class="tx"><b>تصفّح المنيو</b><em>View Our Menu · Café &amp; Drinks</em></span>
+      <span class="tx"><b id="menu-title">تصفّح المنيو</b><em id="menu-sub">View Our Menu · Café &amp; Drinks</em></span>
       <span class="sp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </span>
@@ -500,7 +497,7 @@ footer a{
           <circle cx="24" cy="18.8" r="3.9" fill="#fff"/>
         </svg>
       </span>
-      <span class="tx"><b>موقعنا على الخريطة</b><em>Location · Google Maps</em></span>
+      <span class="tx"><b>موقعنا على الخريطة</b><em>شارع قناة السويس، المنصورة</em></span>
       <span class="sp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </span>
@@ -537,15 +534,15 @@ footer a{
           <span>Client Reviews</span>
         </div>
       </div>
-      <a class="rating-chip" data-link="googleReview" target="_blank" rel="noopener" aria-label="تقييمات جوجل مابس">
+      <a class="rating-chip" data-link="maps" target="_blank" rel="noopener" title="كل التقييمات على خرائط جوجل">
         <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1z"/></svg>
-        <span id="rating-score">4.9</span>
+        <span id="rating-score">5.0</span>
       </a>
     </div>
 
     <div class="review-box" id="review-box">
       <div class="review-stars" id="review-stars" aria-label="5 نجوم"></div>
-      <p class="review-text" id="review-text"></p>
+      <p class="review-text" id="review-text" dir="auto"></p>
       <div class="review-meta">
         <div class="review-author">
           <b id="review-name"></b>
@@ -573,7 +570,7 @@ footer a{
           <path d="M24 11l3.6 7.4 8.2 1.2-5.9 5.7 1.4 8.1-7.3-3.8-7.3 3.8 1.4-8.1-5.9-5.7 8.2-1.2z" fill="#c88a2e"/>
         </svg>
       </span>
-      <span class="tx"><b>قيّمنا على خرائط جوجل</b><em>Rate Us on Google Maps</em></span>
+      <span class="tx"><b>أضف تقييمك على خرائط جوجل</b><em>Write a Review on Google Maps</em></span>
       <span class="sp">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       </span>
@@ -594,7 +591,6 @@ footer a{
 <!-- ==================== نافذة عرض ألبوم الصور ==================== -->
 <div class="modal" id="gallery-modal" role="dialog" aria-modal="true" aria-label="ألبوم صور ORDO Workspace">
   <div class="modal-bar">
-    <span class="modal-count" id="modal-count">1 / 4</span>
     <button class="modal-close" id="modal-close" type="button" aria-label="إغلاق الألبوم">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
@@ -608,11 +604,17 @@ footer a{
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
     </button>
   </div>
-  <div class="modal-caption">
-    <b id="modal-title"></b>
-    <span id="modal-sub"></span>
-  </div>
   <div class="modal-thumbs" id="modal-thumbs"></div>
+</div>
+
+<!-- ==================== نافذة "المنيو قريباً" ==================== -->
+<div class="modal" id="menu-modal" role="dialog" aria-modal="true" aria-label="المنيو قريباً">
+  <div class="modal-bar">
+    <button class="modal-close" id="menu-close" type="button" aria-label="إغلاق">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <img class="soon-img" id="menu-soon-img" alt="Something good is brewing — المنيو قريباً" width="1122" height="1402">
 </div>
 
 <script>
@@ -622,75 +624,83 @@ footer a{
    ============================================================ */
 const CONFIG = {
   // رقم الواتساب بصيغة دولية بدون + أو مسافات للرابط، والصيغة المقروءة للعرض
-  whatsappNumber:  "201000000000",
-  whatsappDisplay: "0100 000 0000",
+  whatsappNumber:  "201552895953",
+  whatsappDisplay: "0155 289 5953",
   waText:          "أهلاً ORDO Workspace 👋 حابب أستفسر عن المساحة والحجز.",
 
   // الروابط الأساسية
   menu:         "menu.pdf",
-  maps:         "https://maps.google.com/?q=ORDO+Workspace",
-  googleReview: "https://g.page/r/YOUR-GOOGLE-REVIEW-ID/review",
+  // طالما فيه صورة هنا: الزر يعرض "المنيو قريباً" ويفتح الصورة. اتركها "" عندما يجهز menu.pdf
+  menuSoon:     "assets/menu-soon.webp",
+  maps:         "https://maps.app.goo.gl/9LMV8NvWZcTpjb6L7",
+  googleReview: "https://search.google.com/local/writereview?placeid=ChIJp2jTD6qd9xQRkA6t_xOtx-Q",
 
   // السوشيال ميديا
-  instagram: "https://www.instagram.com/ordoworkspace",
-  facebook:  "https://www.facebook.com/ordoworkspace",
+  instagram: "https://www.instagram.com/ordo.workspace",
+  facebook:  "https://www.facebook.com/share/1DseYYhw4N/",
 
   // الوكالة المطورة
   agency: "https://www.digitivaa.com/",
 
-  // التقييم العام الظاهر في بطاقة آراء العملاء
-  ratingScore: "4.9",
+  // التقييم العام وعدد التقييمات كما يظهران على Google Maps
+  ratingScore: "5.0",
+  ratingCount: 3,
 
-  // ألبوم صور المكان (استبدل الصور في assets/gallery/ بصور المكان الحقيقية)
+  // ألبوم صور المكان — الصورة في assets/gallery/ ونسخة مصغّرة بنفس الاسم في assets/gallery/thumbs/
+  // title لا يظهر على الصفحة: وصف للصورة لقارئات الشاشة فقط
+  // الصفحة تعرض 4 صور وتبدّلها تلقائياً كل gallerySeconds ثانية (0 = بدون تبديل)
+  gallerySeconds: 4,
   gallery: [
-    {
-      src: "assets/gallery/space-1.svg",
-      title: "صالة العمل المشترك",
-      caption: "Co-working Lounge · مساحات مريحة وإضاءة هادئة"
-    },
-    {
-      src: "assets/gallery/space-2.svg",
-      title: "منطقة التركيز الهادئة",
-      caption: "Quiet Focus Zone · مثالية للدراسة والعمل العميق"
-    },
-    {
-      src: "assets/gallery/space-3.svg",
-      title: "غرف الاجتماعات",
-      caption: "Meeting Rooms · مجهزة للشركات والفرق"
-    },
-    {
-      src: "assets/gallery/space-4.svg",
-      title: "ركن القهوة والمشروبات",
-      caption: "Coffee & Lounge Bar · مشروبات طازجة على مدار الساعة"
-    }
+    { file: "01-work-hall.webp", title: "صالة العمل" },
+    { file: "02-focus-room.webp", title: "قاعة التركيز" },
+    { file: "03-reception-lounge.webp", title: "ركن الاستقبال" },
+    { file: "04-focus-room-busy.webp", title: "وقت الشغل والمذاكرة" },
+    { file: "05-calligraphy-desks.webp", title: "وأن ليس للإنسان إلا ما سعى" },
+    { file: "06-desks.webp", title: "مكاتب فردية بفواصل" },
+    { file: "07-green-wall.webp", title: "حائط التحفيز" },
+    { file: "08-meeting-table.webp", title: "طاولة الاجتماعات" },
+    { file: "09-chill-corner.webp", title: "ركن الاسترخاء" },
+    { file: "10-chill-corner-view.webp", title: "إطلالة ليلية على المدينة" },
+    { file: "11-balcony.webp", title: "البلكونة المغلقة" },
+    { file: "12-front-desk.webp", title: "مكتب الاستقبال" },
+    { file: "13-mirror.webp", title: "مراية ORDO" },
+    { file: "14-mood-candy.webp", title: "حاسس بإيه النهارده؟" },
+    { file: "15-take-one-leave-one.webp", title: "خد واحدة وسيب واحدة" },
+    { file: "16-small-hours-poster.webp", title: "ساعات قليلة، إنجازات كبيرة" },
+    { file: "17-prayer-area.webp", title: "المصلّى" },
+    { file: "18-ordo-sign.webp", title: "لافتة ORDO المضيئة" },
+    { file: "19-entrance.webp", title: "واجهة المكان من الشارع" }
   ],
 
-  // آراء العملاء (عدّل الأسماء والنصوص بآراء عملائكم الحقيقية من Google Maps)
+  // آراء العملاء — منقولة بنصها الأصلي من Google Maps (آخر تحديث: 20 ديسمبر 2026)
+  // text فارغ = العميل قيّم بالنجوم فقط بدون تعليق
+  // كل رأي يظهر reviewSeconds ثانية ثم يتبدّل تلقائياً (0 = بدون تبديل)
+  reviewSeconds: 6,
   reviews: [
     {
       stars: 5,
-      text: "مكان رايق جداً والنت سريع طول الوقت، والأحلى إنه مفتوح 24 ساعة فبيناسب شغلي ومواعيدي المتأخرة.",
-      name: "أحمد محمود",
-      role: "مصمم جرافيك · Google Maps"
+      text: "Such a cozy place with a peaceful and relaxing atmosphere♥️ Definitely worth visiting🫠",
+      name: "Reem Ashraf",
+      role: "ديسمبر 2026 · Google Maps"
     },
     {
       stars: 5,
-      text: "هدوء ونظافة ممتازة، والقهوة والمنيو أسعارهم مناسبة جداً. أنسب مكان للمذاكرة والاجتماعات.",
-      name: "سارة خالد",
-      role: "طالبة ماجستير · Google Maps"
+      text: "A beautiful spot with the perfect atmosphere to study. Such a lovely vibe. Highly recommended!",
+      name: "Toqa Hisham",
+      role: "ديسمبر 2026 · Google Maps"
     },
     {
       stars: 5,
-      text: "فريق العمل متعاون والغرف مجهزة بكل اللي بنحتاجه لشغلنا. تجربة مريحة فعلاً من أول زيارة.",
-      name: "كريم طارق",
-      role: "مهندس برمجيات · Google Maps"
+      text: "",
+      name: "youssef malash",
+      role: "ديسمبر 2026 · Google Maps"
     }
   ]
 };
 
 /* ---------- ربط الروابط تلقائياً ---------- */
 const LINKS = {
-  menu:         CONFIG.menu,
+  menu:         CONFIG.menuSoon || CONFIG.menu,
   whatsapp:     CONFIG.whatsappNumber
     ? `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(CONFIG.waText)}`
     : "",
@@ -708,7 +718,9 @@ if (waLink && CONFIG.whatsappDisplay) {
 }
 
 const scoreEl = document.getElementById("rating-score");
-if (scoreEl && CONFIG.ratingScore) scoreEl.textContent = CONFIG.ratingScore;
+if (scoreEl && CONFIG.ratingScore) {
+  scoreEl.textContent = CONFIG.ratingScore + (CONFIG.ratingCount ? ` (${CONFIG.ratingCount})` : "");
+}
 
 document.querySelectorAll("[data-link]").forEach(el => {
   const url = LINKS[el.dataset.link];
@@ -716,6 +728,29 @@ document.querySelectorAll("[data-link]").forEach(el => {
   else if (el.closest(".links, .social")) el.remove();
   else el.style.display = "none";
 });
+
+/* ---------- المنيو قريباً ---------- */
+const menuModal = document.getElementById("menu-modal");
+const menuLink  = document.getElementById("menu-link");
+const closeMenuSoon = () => {
+  if (!menuModal.classList.contains("open")) return;
+  menuModal.classList.remove("open");
+  document.body.style.overflow = "";
+  menuLink.focus({ preventScroll: true });
+};
+if (CONFIG.menuSoon && menuLink) {
+  document.getElementById("menu-title").innerHTML = 'المنيو قريباً <svg class="hourglass" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7.5 3v3.6c0 2.2 4.5 3.6 4.5 5.4s-4.5 3.2-4.5 5.4V21M16.5 3v3.6c0 2.2-4.5 3.6-4.5 5.4s4.5 3.2 4.5 5.4V21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.4 7.2h5.2L12 9.8zM9 19.6c0-1.7 1.6-2.6 3-3.4 1.4.8 3 1.7 3 3.4z" fill="currentColor"/></svg>';
+  document.getElementById("menu-sub").textContent   = "Something good is brewing";
+  menuLink.addEventListener("click", e => {
+    e.preventDefault();
+    document.getElementById("menu-soon-img").src = CONFIG.menuSoon;
+    menuModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("menu-close").focus({ preventScroll: true });
+  });
+  document.getElementById("menu-close").addEventListener("click", closeMenuSoon);
+  menuModal.addEventListener("click", e => { if (e.target === menuModal) closeMenuSoon(); });
+}
 
 /* ---------- قائمة النقاط الثلاث + المشاركة ---------- */
 const menu    = document.getElementById("menu");
@@ -770,31 +805,43 @@ const galleryPanel  = document.getElementById("gallery-panel");
 const galleryGrid   = document.getElementById("gallery-grid");
 const galleryModal  = document.getElementById("gallery-modal");
 const modalImg      = document.getElementById("modal-img");
-const modalTitle    = document.getElementById("modal-title");
-const modalSub      = document.getElementById("modal-sub");
-const modalCount    = document.getElementById("modal-count");
 const modalThumbs   = document.getElementById("modal-thumbs");
-const photos        = Array.isArray(CONFIG.gallery) ? CONFIG.gallery : [];
+const photos        = (Array.isArray(CONFIG.gallery) ? CONFIG.gallery : []).map(p => ({
+  ...p,
+  src:   `assets/gallery/${p.file}`,
+  thumb: `assets/gallery/thumbs/${p.file}`
+}));
 let currentPhoto    = 0;
 
 function renderPhoto(idx) {
   if (!photos.length) return;
   currentPhoto = (idx + photos.length) % photos.length;
   const item = photos[currentPhoto];
-  modalImg.src = item.src;
+  // المصغّرة تظهر فوراً ثم تُستبدل بالصورة الكاملة بعد تحميلها
+  modalImg.src = item.thumb;
+  const full = new Image();
+  full.onload = () => { if (photos[currentPhoto] === item) modalImg.src = item.src; };
+  full.src = item.src;
   modalImg.alt = item.title || "ORDO Workspace";
-  modalTitle.textContent = item.title || "";
-  modalSub.textContent   = item.caption || "";
-  modalCount.textContent = `${currentPhoto + 1} / ${photos.length}`;
   modalThumbs.querySelectorAll("button").forEach((b, i) => {
     b.classList.toggle("on", i === currentPhoto);
   });
+  centerThumb();
+}
+
+// إبقاء الصورة المصغّرة الحالية في منتصف الشريط
+function centerThumb() {
+  const on = modalThumbs.querySelector("button.on");
+  if (!on) return;
+  const a = on.getBoundingClientRect(), w = modalThumbs.getBoundingClientRect();
+  modalThumbs.scrollLeft += (a.left + a.width / 2) - (w.left + w.width / 2);
 }
 
 function openGallery(idx = 0) {
   if (!photos.length) return;
   renderPhoto(idx);
   galleryModal.classList.add("open");
+  centerThumb();
   document.body.style.overflow = "hidden";
 }
 
@@ -811,18 +858,39 @@ if (photos.length) {
     btn.className = "g-thumb";
     btn.setAttribute("aria-label", photos[i].title || `صورة ${i + 1}`);
     const img = document.createElement("img");
-    img.src = photos[i].src;
+    img.src = photos[i].thumb;
     img.alt = photos[i].title || "";
     img.loading = "lazy";
     btn.appendChild(img);
-    if (i === 3 && photos.length > 4) {
-      const overlay = document.createElement("span");
-      overlay.className = "g-more";
-      overlay.textContent = `+${photos.length - 3}`;
-      btn.appendChild(overlay);
-    }
-    btn.addEventListener("click", () => openGallery(i));
+    btn.dataset.photo = i;
+    btn.addEventListener("click", () => openGallery(Number(btn.dataset.photo)));
     galleryGrid.appendChild(btn);
+  }
+
+  // تبديل الصور الخارجية تلقائياً (يتوقف أثناء فتح نافذة، أو إخفاء الصفحة، أو تفعيل تقليل الحركة)
+  const tiles = [...galleryGrid.children];
+  const calm  = matchMedia("(prefers-reduced-motion: reduce)");
+  const swapTile = (btn, idx) => {
+    const item = photos[idx];
+    const next = new Image();
+    next.alt = item.title || "";
+    next.className = "g-in";
+    next.onload = () => {
+      const old = [...btn.querySelectorAll("img")];
+      btn.appendChild(next);
+      btn.dataset.photo = idx;
+      btn.setAttribute("aria-label", item.title || `صورة ${idx + 1}`);
+      setTimeout(() => old.forEach(o => o.remove()), 800);
+    };
+    next.src = item.thumb;
+  };
+  if (photos.length > tiles.length && CONFIG.gallerySeconds > 0) {
+    let first = 0;
+    setInterval(() => {
+      if (document.hidden || calm.matches || document.querySelector(".modal.open")) return;
+      first = (first + tiles.length) % photos.length;
+      tiles.forEach((btn, i) => setTimeout(swapTile, i * 150, btn, (first + i) % photos.length));
+    }, CONFIG.gallerySeconds * 1000);
   }
 
   photos.forEach((p, i) => {
@@ -830,7 +898,8 @@ if (photos.length) {
     tBtn.type = "button";
     tBtn.setAttribute("aria-label", p.title || `صورة ${i + 1}`);
     const tImg = document.createElement("img");
-    tImg.src = p.src;
+    tImg.loading = "lazy";
+    tImg.src = p.thumb;
     tImg.alt = p.title || "";
     tBtn.appendChild(tImg);
     tBtn.addEventListener("click", () => renderPhoto(i));
@@ -869,7 +938,7 @@ function renderReview(idx) {
   const r = reviews[currentReview];
   const stars = Math.max(1, Math.min(5, r.stars || 5));
   document.getElementById("review-stars").innerHTML = starSvg.repeat(stars);
-  document.getElementById("review-text").textContent = `"${r.text}"`;
+  document.getElementById("review-text").textContent = r.text ? `"${r.text}"` : `تقييم ${stars} نجوم بدون تعليق`;
   document.getElementById("review-name").textContent = r.name;
   document.getElementById("review-role").textContent = r.role;
   document.querySelectorAll(".rev-dot").forEach((d, i) => {
@@ -899,6 +968,38 @@ if (reviews.length) {
   }, { passive: true });
 
   renderReview(0);
+
+  // تثبيت ارتفاع النص على أطول رأي حتى لا تتحرك الصفحة عند التبديل
+  const revText = document.getElementById("review-text");
+  const fitReviews = () => {
+    const keep = currentReview;
+    revText.style.minHeight = "";
+    let max = 0;
+    reviews.forEach((_, i) => { renderReview(i); max = Math.max(max, revText.offsetHeight); });
+    revText.style.minHeight = `${max}px`;
+    renderReview(keep);
+  };
+  fitReviews();
+  addEventListener("resize", fitReviews);
+  if (document.fonts) document.fonts.ready.then(fitReviews);
+
+  // تبديل الآراء تلقائياً (يتوقف أثناء الوقوف عليها بالماوس، وأي لمسة تبدأ العدّ من جديد)
+  if (reviews.length > 1 && CONFIG.reviewSeconds > 0) {
+    const calmRev = matchMedia("(prefers-reduced-motion: reduce)");
+    let revTimer;
+    const restart = () => {
+      clearInterval(revTimer);
+      revTimer = setInterval(() => {
+        if (document.hidden || calmRev.matches || document.querySelector(".modal.open")
+            || (matchMedia("(hover:hover)").matches && revBox.matches(":hover"))) return;
+        renderReview(currentReview + 1);
+        revBox.querySelectorAll(".review-stars,.review-text,.review-author").forEach(el =>
+          el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: "ease" }));
+      }, CONFIG.reviewSeconds * 1000);
+    };
+    ["click", "touchend"].forEach(t => reviewsPanel.addEventListener(t, restart, { passive: true }));
+    restart();
+  }
 } else {
   reviewsPanel.remove();
 }
@@ -906,6 +1007,7 @@ if (reviews.length) {
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
     closeMenu();
+    closeMenuSoon();
     closeGallery();
   }
   if (galleryModal.classList.contains("open")) {
